@@ -8,6 +8,9 @@ ENV PLANT_PATH=/app/env
 ENV WEREAD_LIC_PATH=/app/data/wx.lic
 ENV WEREAD_PROFILE_DIR=/app/data/weread-chrome-profile
 ENV PLAYWRIGHT_BROWSERS_PATH=/app/env/driver/_x86_64
+# 国内网络：apt 走清华源，playwright 浏览器下载走 npmmirror（上游 base-full 是 Ubuntu jammy）
+RUN sed -i 's|http://archive.ubuntu.com/ubuntu/|https://mirrors.tuna.tsinghua.edu.cn/ubuntu/|g; s|http://security.ubuntu.com/ubuntu/|https://mirrors.tuna.tsinghua.edu.cn/ubuntu/|g; s|http://archive.ubuntu.com/ubuntu|https://mirrors.tuna.tsinghua.edu.cn/ubuntu|g; s|http://security.ubuntu.com/ubuntu|https://mirrors.tuna.tsinghua.edu.cn/ubuntu|g' /etc/apt/sources.list
+ENV PLAYWRIGHT_DOWNLOAD_HOST=https://npmmirror.com/mirrors/playwright
 
 WORKDIR /app
 RUN echo "1.0.$(date +%Y%m%d.%H%M)">>docker_version.txt
